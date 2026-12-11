@@ -1,0 +1,23 @@
+attacks:
+  recovery:
+    brightness_jitter: 6
+    channel_transform: 21
+    gaussian_blur: 4
+    gaussian_noise: 0.3
+    jpeg: 10
+    pixel_dropout: 0.3
+    random_resized_crop: 0.6
+    resize: 0.2
+    sd_empty_prompt_regeneration: 1
+  semantic_editors: [sd_inpaint, brushnet, lama, splicing]
+  edit_ratios: [0.3, 0.7]
+  compound_order: semantic_edit_then_global_degradation
+  compound:
+    brightness_jitter: 2
+    gaussian_blur: 3
+    gaussian_noise: 0.07
+    jpeg: 30
+  random_seeds:
+    attack: 20260723
+    mask: 20260719
+    registered_global_attack: 20260722

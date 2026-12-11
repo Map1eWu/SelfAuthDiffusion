@@ -1,0 +1,14 @@
+# Versions used by the research environment. Install a CUDA-compatible PyTorch
+# wheel separately when the default index is not appropriate for your system.
+accelerate==1.1.0
+diffusers==0.30.0
+numpy==1.26.0
+Pillow==12.0.0
+PyYAML==6.0.3
+safetensors==0.5.3
+scipy==1.15.3
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.45.0
+tqdm==4.67.1
+

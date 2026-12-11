@@ -1,0 +1,22 @@
+include: [locator.yaml, evaluation.yaml]
+model:
+  family: flux
+  pretrained: black-forest-labs/FLUX.1-schnell
+  image_size: 512
+  latent_shape: [16, 64, 64]
+generation:
+  scheduler: FlowMatchEulerDiscreteScheduler
+  steps: 5
+  guidance_scale: 3.5
+inversion:
+  steps: 5
+  prompt: ""
+  guidance_scale: 3.5
+  gamma: 0.0
+watermark:
+  message_length: 256
+  decode_mode: llr
+  payload_seed: 42
+  watermark_seed: 5
+  # Generate this direct-error map with scripts/calibrate.py before use.
+  sigma_map: assets/sigma_flux_direct.npy

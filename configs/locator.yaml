@@ -1,0 +1,83 @@
+localization:
+  train_free:
+    smooth_sigma: 2.0
+    threshold: 0.29
+  trainable:
+    residual_clip: 4.0
+
+profiles:
+  sd21_stage1:
+    train_roots:
+      - data/stage1/DDIM
+      - data/stage1/UniPC
+      - data/stage1/PNDM
+      - data/stage1/DEIS
+      - data/stage1/DPMSolver
+    validation_protocol: stage1
+    latent_channels: 4
+    vae: stabilityai/stable-diffusion-2-1-base
+    output: outputs/sd21_stage1
+    epochs: 100
+    batch_size: 256
+    image_samples_per_batch: 8
+    learning_rate: 0.001
+    residual_clip: 4.0
+    loss: {latent: 1.0, bce: 1.0, dice: 1.0, consistency: 0.0}
+    paper_protocol:
+      base_images: 5000
+      generated_samples: 75000
+      attacks: [crop, drop, logo]
+    lr_scheduler:
+      mode: min
+      factor: 0.5
+      patience: 2
+      threshold: 0.001
+      min_lr: 0.00001
+
+  sd21_stage2:
+    train_roots: [data/stage2/sd_inpaint, data/stage2/lama, data/stage2/splicing]
+    validation_protocol: stage2
+    latent_channels: 4
+    vae: stabilityai/stable-diffusion-2-1-base
+    output: outputs/sd21_stage2
+    epochs: 20
+    batch_size: 8
+    image_samples_per_batch: 2
+    learning_rate: 0.0001
+    residual_clip: 4.0
+    loss: {latent: 1.0, bce: 1.0, dice: 1.0, consistency: 0.0}
+    paper_protocol:
+      base_images: 150
+      edit_ratios: [0.3, 0.4, 0.5, 0.6, 0.7]
+      validation_input: replay_only
+      threshold_selection: quantile_sweep_stride_4
+    lr_scheduler:
+      mode: max
+      factor: 0.5
+      patience: 2
+      min_lr: 0.000001
+
+  flux_crossfit:
+    validation_protocol: flux
+    latent_channels: 16
+    vae: black-forest-labs/FLUX.1-schnell
+    output: outputs/flux_crossfit
+    epochs: 15
+    batch_size: 16
+    image_samples_per_batch: 4
+    learning_rate: 0.0001
+    residual_clip: 4.0
+    loss: {latent: 1.0, bce: 1.0, dice: 1.0, consistency: 0.0}
+    paper_protocol:
+      folds: 2
+      base_images: 400
+      generated_samples: 11600
+      calibration_images_per_fold: 20
+      initialization: sd21_stage2_checkpoint
+      protocol: two_fold_prompt_crossfit
+      threshold: 0.0
+    lr_scheduler:
+      mode: max
+      factor: 0.5
+      patience: 1
+      min_lr: 0.000001

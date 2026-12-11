@@ -1,0 +1,21 @@
+include: [locator.yaml, evaluation.yaml]
+model:
+  family: sd21
+  pretrained: stabilityai/stable-diffusion-2-1-base
+  image_size: 512
+  latent_shape: [4, 64, 64]
+generation:
+  scheduler: DDIMScheduler
+  steps: 50
+  guidance_scale: 7.5
+inversion:
+  scheduler: DDIMScheduler
+  steps: 50
+  prompt: ""
+  guidance_scale: 1.0
+watermark:
+  message_length: 256
+  decode_mode: llr
+  payload_seed: 42
+  watermark_seed: 5
+  sigma_map: assets/sigma_sd21_10k.npy
